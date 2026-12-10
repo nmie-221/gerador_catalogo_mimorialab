@@ -12,6 +12,7 @@ from services.auth import is_authenticated, login_screen
 from services.google_sheets import SheetsError
 from views.production import inventory_page, costs_page, production_page, home_page
 from views.product_form import product_editor
+from views.external_pricing import external_pricing_page
 from services.dynamodb import StorageError
 from utils.validators import format_ncm
 
@@ -306,6 +307,7 @@ navigation = {
     "Matérias-primas": "📦 Matérias-primas e estoque",
     "Produção": "🏭 Produção",
     "Custos de produção": "⏱️ Custos de produção",
+    "Precificação": "🧮 Precificação de projetos",
     "Cadastros": "🧩 Catálogos auxiliares",
 }
 product_routes = {"Consultar": "🔎 Consultar Produtos", "Cadastrar": "📝 Cadastrar produto", "Editar ou excluir": "⚙️ Editar ou excluir"}
@@ -358,6 +360,7 @@ try:
         "🏠 Início": home_page,
         "🏭 Produção": production_page,
         "⏱️ Custos de produção": costs_page,
+        "🧮 Precificação de projetos": external_pricing_page,
     }[page]()
 except (SheetsError, StorageError, ValueError) as exc:
     st.error(str(exc))
